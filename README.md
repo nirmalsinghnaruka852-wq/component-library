@@ -1,73 +1,57 @@
-# React + TypeScript + Vite
+Nirmal UI Components
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small collection of reusable React components including buttons, icons, inputs, and form helpers.
 
-Currently, two official plugins are available:
+Components
+Component	Description
+Button	Customizable button component
+Icon	Render icons from lucide-react
+IconButton	Button with an icon inside
+FormInput	Input component connected to form state with validation
+Input	Advanced input with password toggle and error handling
+BaseInput	Simple input wrapper with forwardRef support
+IsWhen	Conditional rendering helper
+Installation
+# Clone the repo
+git clone https://github.com/yourusername/your-repo-name.git
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+# Install dependencies
+npm install
 
-## React Compiler
+Usage
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Import the components you need:
 
-## Expanding the ESLint configuration
+import { Button, Icon, IconButton, FormInput, Input, BaseInput, IsWhen } from './components';
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+function App() {
+  return (
+    <div className="p-4 flex flex-col gap-4">
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+      <Button>Click Me</Button>
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+      <Icon name="Activity" size={24} />
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+      <IconButton name="Search" onClick={() => alert('Clicked!')} />
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+      <FormInput stateName="email" placeholder="Enter your email" />
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+      <Input type="password" placeholder="Enter password" />
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+      <BaseInput placeholder="Just a base input" />
+
+      <IsWhen when={true}>
+        {() => <p>This is visible because `when` is true</p>}
+      </IsWhen>
+
+    </div>
+  );
+}
+
+Contribution
+
+Contributions are welcome! Please open an issue or submit a pull request.
+
+License
+
+MIT License – see LICENSE file for details.
